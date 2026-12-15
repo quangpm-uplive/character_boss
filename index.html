@@ -103,10 +103,20 @@
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
 
-        canvas.style.width = "540px";
-        canvas.style.height = "960px";
+        // fit the 9:16 canvas into the window height (footer is ~38px), width follows the aspect ratio
+        canvas.style.height = "min(960px, calc(100vh - 44px))";
+        canvas.style.width = "auto";
+        canvas.style.aspectRatio = "9 / 16";
       }
 
+      // browsers mute audio until the first user gesture: start the game on a tap so the intro sounds play
+      var tap = document.createElement("div");
+      tap.textContent = "TAP TO PLAY";
+      tap.style = "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:bold 32px sans-serif;cursor:pointer;z-index:10";
+      document.body.appendChild(tap);
+      tap.onclick = () => { tap.remove(); start(); };
+
+      function start() {
       loadingBar.style.display = "block";
 
       var script = document.createElement("script");
@@ -125,6 +135,7 @@
             };
 
       document.body.appendChild(script);
+      }
 
     </script>
   </body>
